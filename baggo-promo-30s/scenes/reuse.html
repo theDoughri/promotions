@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+
+    #reuse-world { background: #4f7400; color: #fff; --em: var(--lime); }
+    #reuse-title { top: 296px; }
+
+  </style>
+  <div id="root" data-composition-id="reuse" data-width="1080" data-height="1920">
+    <div class="world" id="reuse-world">
+      <div class="caption" id="reuse-title"></div>
+      <div class="stage">
+        <div class="rig" id="reuse-rig" style="left:255px;top:530px">
+          <div class="phone" style="--w:540px">
+            <div class="screen">
+              <video id="reuse-video" class="clip" src="assets/video/reuse.mp4" data-start="0" data-duration="5.350" data-track-index="1" muted playsinline></video>
+              <div class="touches" id="reuse-touches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const L = window.Baggo.LEAD;
+      const D = window.DATA.duration["reuse"];
+      window.Baggo.reveal(tl, $("#reuse-world"), 540, 1500);
+      window.Baggo.caption(tl, $("#reuse-title"), "reuse", L);
+      window.Baggo.float(tl, $("#reuse-rig"), D + L, -7, 7);
+      window.Baggo.touches(tl, $("#reuse-touches"), "reuse", 540, L);
+      window.__timelines["reuse"] = tl;
+    })();
+  </script>
+</template>

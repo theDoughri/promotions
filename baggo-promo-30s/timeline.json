@@ -1,0 +1,162 @@
+{
+  "fps": 60,
+  "duration": 30,
+  "bpm": 120,
+  "music": {
+    "file": "assets/audio/music.mp3",
+    "volume": 0.62,
+    "fadeOut": 1.4
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "start": 0,
+      "duration": 2.8
+    },
+    {
+      "id": "compare",
+      "start": 2.8,
+      "duration": 5.2
+    },
+    {
+      "id": "create",
+      "start": 8,
+      "duration": 6
+    },
+    {
+      "id": "shop",
+      "start": 14,
+      "duration": 5
+    },
+    {
+      "id": "reuse",
+      "start": 19,
+      "duration": 5
+    },
+    {
+      "id": "montage",
+      "start": 24,
+      "duration": 3
+    },
+    {
+      "id": "outro",
+      "start": 27,
+      "duration": 3
+    }
+  ],
+  "copy": {
+    "intro": "Meet *Baggo.*",
+    "compare": "Same list.|*Less effort.*",
+    "comparePaper": "Pen & paper",
+    "compareNote": "Staples saved as Favorites",
+    "create": "From idea to list.|*In seconds.*",
+    "shop": "Swipe. Check.|*Done.*",
+    "reuse": "Your favorites.|*Always ready.*",
+    "montage": "Less writing.|*More living.*",
+    "tagline": "Faster than|*pen and paper.*",
+    "available": "Available on iOS & Android",
+    "availableNote": "iPhone version in beta on TestFlight"
+  },
+  "clips": {
+    "compare": {
+      "take": "compare",
+      "segments": [
+        [
+          2.2,
+          7.4
+        ]
+      ]
+    },
+    "create": {
+      "take": "create",
+      "segments": [
+        [
+          2.45,
+          2.85
+        ],
+        [
+          3.3,
+          4.85
+        ],
+        [
+          5.4,
+          6.05
+        ],
+        [
+          6.3,
+          6.85
+        ],
+        [
+          7.4,
+          8.45
+        ],
+        [
+          9.5,
+          10.2
+        ],
+        [
+          11.2,
+          12.3
+        ]
+      ]
+    },
+    "shop": {
+      "take": "shop",
+      "segments": [
+        [
+          2.5,
+          3.4
+        ],
+        [
+          3.55,
+          4.4
+        ],
+        [
+          4.6,
+          5.35
+        ],
+        [
+          5.62,
+          6.3
+        ],
+        [
+          6.68,
+          7.35
+        ],
+        [
+          8.15,
+          9.3
+        ]
+      ]
+    },
+    "reuse": {
+      "take": "reuse",
+      "segments": [
+        [
+          2.45,
+          3.45
+        ],
+        [
+          3.82,
+          4.12
+        ],
+        [
+          4.7,
+          5.6
+        ],
+        [
+          6.05,
+          6.6
+        ],
+        [
+          7.05,
+          8.25
+        ],
+        [
+          8.7,
+          9.75
+        ]
+      ]
+    }
+  }
+}

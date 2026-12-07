@@ -1,0 +1,31 @@
+/* Baggo's graphite palette (lib/core/theme/app_theme.dart) and Inter, the app's face. */
+@font-face { font-family: "BaggoInter"; font-weight: 500; src: url("../assets/fonts/Inter-Medium.ttf"); }
+@font-face { font-family: "BaggoInter"; font-weight: 600; src: url("../assets/fonts/Inter-SemiBold.ttf"); }
+@font-face { font-family: "BaggoInter"; font-weight: 700; src: url("../assets/fonts/Inter-Bold.ttf"); }
+@font-face { font-family: "BaggoInter"; font-weight: 900; src: url("../assets/fonts/Inter-Black.ttf"); }
+:root { --ground: #f3f3f1; --ink: #111214; --lime: #c8f04a; --brand: #5e8a00; --muted: #62656b; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+body { font-family: "BaggoInter", sans-serif; }
+.world { position: absolute; inset: 0; overflow: hidden; background: var(--ground); color: var(--ink); }
+.caption { position: absolute; left: 80px; right: 80px; text-align: center; font-weight: 900;
+  font-size: 84px; line-height: 1.04; letter-spacing: -0.035em; }
+.caption .line { display: block; white-space: nowrap; }
+.caption .word { display: inline-block; margin: 0 0.12em; }
+.caption .em { color: var(--em, var(--brand)); }
+.stage { position: absolute; inset: 0; perspective: 2400px; }
+.rig { position: absolute; transform-style: preserve-3d; }
+.phone { --bezel: calc(var(--w) * 0.028); position: relative; padding: var(--bezel);
+  width: calc(var(--w) + 2 * var(--bezel)); border-radius: calc(var(--w) * 0.172); background: #0b0c0d;
+  box-shadow: 0 0 0 2px #4a4d52 inset, 0 50px 90px rgba(17, 18, 20, 0.28), 0 12px 28px rgba(17, 18, 20, 0.18); }
+.screen { position: relative; width: var(--w); height: calc(var(--w) * 874 / 402); overflow: hidden;
+  border-radius: calc(var(--w) * 0.145); background: var(--ground); }
+.screen > video, .screen > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* simctl screenshots omit the Dynamic Island the recordings include. */
+.island { position: absolute; z-index: 2; top: calc(var(--w) * 0.035); left: 50%; width: calc(var(--w) * 0.31);
+  height: calc(var(--w) * 0.092); margin-left: calc(var(--w) * -0.155); border-radius: 999px; background: #000; }
+.touches { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.finger, .ripple { position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; }
+.finger { background: rgba(17, 18, 20, 0.2); border: 3px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 2px rgba(94, 138, 0, 0.55), 0 0 22px 8px rgba(200, 240, 74, 0.65); }
+.ripple { border: 4px solid rgba(94, 138, 0, 0.8); }

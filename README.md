@@ -6,6 +6,8 @@ shared tooling lives in `common/`.
 - `baggo-launch/` — the launch trailer. `index.html` is the proof of concept
   (a real list card lifted out of the real home screen); `assets/widgets/`
   holds PNGs exported from the real app.
+- `baggo-promo-30s/` — the 30-second vertical promo, with real simulator
+  captures. See its `README.md` and `REVIEW.md`.
 - `common/tools/` — browser helpers (CDP over Brave on :9222).
 
 ## The real app as a source of widgets

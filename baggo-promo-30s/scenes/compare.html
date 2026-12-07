@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+
+    #compare-title { top: 304px; font-size: 84px; }
+    #compare-paper { position: absolute; left: 66px; top: 660px; width: 452px; height: 935px; background: #fffdf6;
+      border-radius: 8px; box-shadow: 0 36px 70px rgba(17,18,20,0.2), 0 4px 12px rgba(17,18,20,0.12); }
+    #compare-ink { position: absolute; inset: 0; overflow: visible; }
+    .compare-label { position: absolute; top: 506px; width: 452px; text-align: center; font-size: 44px; font-weight: 700; }
+    #compare-note { position: absolute; left: 546px; top: 570px; width: 468px; text-align: center; font-size: 29px; font-weight: 600; color: var(--muted); }
+
+  </style>
+  <div id="root" data-composition-id="compare" data-width="1080" data-height="1920">
+    <div class="world" id="compare-world">
+      <div class="caption" id="compare-title"></div>
+      <div id="compare-paper">
+        <svg id="compare-ink" viewBox="0 0 452 935" width="452" height="935">
+          <g stroke="#bcd0e6" stroke-width="2">
+            <path d="M0 214H452M0 326H452M0 438H452M0 550H452M0 662H452M0 774H452M0 886H452M0 102H452" />
+          </g>
+          <path d="M62 0V935" stroke="#eaa9a4" stroke-width="2" />
+          <g id="compare-words" fill="none" stroke="#1d2f6f" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></g>
+          <g id="compare-pen">
+            <g transform="rotate(38)">
+              <path d="M0 0 L-11 -34 L11 -34 Z" fill="#c9a36a" />
+              <path d="M0 0 L-4 -12 L4 -12 Z" fill="#1d2f6f" />
+              <rect x="-14" y="-290" width="28" height="256" rx="6" fill="#22252b" />
+              <rect x="-14" y="-82" width="28" height="48" fill="#b9bdc4" />
+              <rect x="-14" y="-310" width="28" height="30" rx="12" fill="#5e8a00" />
+              <rect x="6" y="-286" width="7" height="104" rx="3" fill="#d6d9de" />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="stage">
+        <div class="rig" id="compare-rig" style="left:552px;top:660px">
+          <div class="phone" style="--w:430px">
+            <div class="screen">
+              <video id="compare-video" class="clip" src="assets/video/compare.mp4" data-start="0" data-duration="5.550" data-track-index="1" muted playsinline></video>
+              <div class="touches" id="compare-touches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compare-label" style="left:66px">@</div>
+      <div class="compare-label" style="left:546px">Baggo</div>
+      <div id="compare-note"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const L = window.Baggo.LEAD;
+      const D = window.DATA.duration["compare"];
+      window.Baggo.reveal(tl, $("#compare-world"), 540, 760);
+      window.Baggo.caption(tl, $("#compare-title"), "compare", L);
+      for (const el of document.querySelectorAll(".compare-label")) if (el.textContent.includes("@")) el.textContent = window.DATA.copy.comparePaper;
+      $("#compare-note").textContent = window.DATA.copy.compareNote;
+      tl.fromTo("#compare-paper", { x: -520, rotation: -9 }, { x: 0, rotation: -1.6, duration: 0.7, ease: "back.out(1.3)" }, 0);
+      tl.fromTo("#compare-rig", { x: 520, rotationY: -26 }, { x: 0, rotationY: -4, duration: 0.7, ease: "back.out(1.3)" }, 0);
+      // Both sides start on the same frame and run at real speed.
+      window.Handwriting(tl, $("#compare-words"), $("#compare-pen"), ["Milk", "Eggs", "Bread", "Apples", "Coffee"], L, D);
+      window.Baggo.touches(tl, $("#compare-touches"), "compare", 430, L);
+      window.__timelines["compare"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+
+    #montage-world { background: #e7eadc; }
+    #montage-title { top: 296px; }
+
+  </style>
+  <div id="root" data-composition-id="montage" data-width="1080" data-height="1920">
+    <div class="world" id="montage-world">
+      <div class="caption" id="montage-title"></div>
+      <div class="stage">
+        <div class="rig montage-a" id="montage-a-left" style="left:-10px;top:720px;z-index:1">
+          <div class="phone" style="--w:430px"><div class="screen"><img src="captures/screenshots/list.png" alt="" /><div class="island"></div></div></div>
+        </div>
+        <div class="rig montage-a" id="montage-a-right" style="left:636px;top:720px;z-index:1">
+          <div class="phone" style="--w:430px"><div class="screen"><img src="captures/screenshots/collection.png" alt="" /><div class="island"></div></div></div>
+        </div>
+        <div class="rig montage-a" id="montage-a-mid" style="left:312px;top:600px;z-index:2">
+          <div class="phone" style="--w:430px"><div class="screen"><img src="captures/screenshots/home-lists.png" alt="" /><div class="island"></div></div></div>
+        </div>
+        <div class="rig montage-b" id="montage-b-left" style="left:-10px;top:720px;z-index:1">
+          <div class="phone" style="--w:430px"><div class="screen"><img src="captures/screenshots/home-apricot.png" alt="" /><div class="island"></div></div></div>
+        </div>
+        <div class="rig montage-b" id="montage-b-right" style="left:636px;top:720px;z-index:1">
+          <div class="phone" style="--w:430px"><div class="screen"><img src="captures/screenshots/home-midnight.png" alt="" /><div class="island"></div></div></div>
+        </div>
+        <div class="rig montage-b" id="montage-b-mid" style="left:312px;top:600px;z-index:2">
+          <div class="phone" style="--w:430px"><div class="screen"><img src="captures/screenshots/catalog.png" alt="" /><div class="island"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const L = window.Baggo.LEAD;
+      const D = window.DATA.duration["montage"];
+      window.Baggo.reveal(tl, $("#montage-world"), 540, 1100);
+      window.Baggo.caption(tl, $("#montage-title"), "montage", L);
+      const place = (group, at) => {
+        tl.fromTo(`#montage-${group}-mid`, { y: 900, scale: 0.9 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(1.2)", immediateRender: true }, at);
+        tl.fromTo(`#montage-${group}-left`, { x: -480, y: 300, rotationY: 55, rotation: -12 }, { x: 0, y: 0, rotationY: 24, rotation: -5, duration: 0.75, ease: "power3.out", immediateRender: true }, at + 0.07);
+        tl.fromTo(`#montage-${group}-right`, { x: 480, y: 300, rotationY: -55, rotation: 12 }, { x: 0, y: 0, rotationY: -24, rotation: 5, duration: 0.75, ease: "power3.out", immediateRender: true }, at + 0.14);
+      };
+      place("a", 0.05);
+      const swap = L + 1.35;
+      tl.to(".montage-a", { y: -1900, duration: 0.45, ease: "power3.in", stagger: 0.04 }, swap - 0.2);
+      tl.set(".montage-b", { opacity: 0 }, 0);
+      tl.set(".montage-b", { opacity: 1 }, swap);
+      place("b", swap);
+      window.__timelines["montage"] = tl;
+    })();
+  </script>
+</template>

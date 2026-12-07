@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+
+    #create-world { background: var(--lime); }
+    #create-title { top: 304px; }
+
+  </style>
+  <div id="root" data-composition-id="create" data-width="1080" data-height="1920">
+    <div class="world" id="create-world">
+      <div class="caption" id="create-title"></div>
+      <div class="stage">
+        <div class="rig" id="create-rig" style="left:255px;top:530px">
+          <div class="phone" style="--w:540px">
+            <div class="screen">
+              <video id="create-video" class="clip" src="assets/video/create.mp4" data-start="0" data-duration="6.350" data-track-index="1" muted playsinline></video>
+              <div class="touches" id="create-touches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const L = window.Baggo.LEAD;
+      const D = window.DATA.duration["create"];
+      window.Baggo.reveal(tl, $("#create-world"), 925, 1390);
+      window.Baggo.caption(tl, $("#create-title"), "create", L);
+      window.Baggo.float(tl, $("#create-rig"), D + L, -9, 8);
+      window.Baggo.touches(tl, $("#create-touches"), "create", 540, L);
+      window.__timelines["create"] = tl;
+    })();
+  </script>
+</template>

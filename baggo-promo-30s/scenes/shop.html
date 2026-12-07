@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+
+    #shop-world { background: var(--ink); color: #fff; --em: var(--lime); }
+    #shop-title { top: 296px; }
+    #shop-world .phone { box-shadow: 0 0 0 3px #5b5f66 inset, 0 50px 100px rgba(0,0,0,0.6); }
+    .shop-tick { position: absolute; left: 850px; width: 108px; height: 108px; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="shop" data-width="1080" data-height="1920">
+    <div class="world" id="shop-world">
+      <div class="caption" id="shop-title"></div>
+      <div class="stage">
+        <div class="rig" id="shop-rig" style="left:255px;top:530px">
+          <div class="phone" style="--w:540px">
+            <div class="screen">
+              <video id="shop-video" class="clip" src="assets/video/shop.mp4" data-start="0" data-duration="5.350" data-track-index="1" muted playsinline></video>
+              <div class="touches" id="shop-touches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="shop-ticks"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const L = window.Baggo.LEAD;
+      const D = window.DATA.duration["shop"];
+      window.Baggo.reveal(tl, $("#shop-world"), 150, 1000);
+      window.Baggo.caption(tl, $("#shop-title"), "shop", L);
+      window.Baggo.float(tl, $("#shop-rig"), D + L, 7, -6);
+      window.Baggo.touches(tl, $("#shop-touches"), "shop", 540, L);
+      // A badge beside the phone, level with the row, as each check lands.
+      for (const e of window.TOUCHES.shop) {
+        if (e.kind !== "drag" || Math.abs(e.path[e.path.length - 1][1] - e.x) < 100) continue;
+        const tick = $("#shop-ticks").appendChild(document.createElement("div"));
+        tick.className = "shop-tick";
+        tick.style.top = `${530 + 15 + e.y * (540 / 402) - 54}px`;
+        tick.innerHTML = '<svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="50" fill="#c8f04a"/><path d="M32 56l15 15 31-32" fill="none" stroke="#111214" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        const at = e.end + L;
+        tl.fromTo(tick, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2.4)", immediateRender: false }, at);
+        tl.to(tick, { opacity: 0, y: -46, duration: 0.28, ease: "power2.in" }, at + 0.38);
+      }
+      window.__timelines["shop"] = tl;
+    })();
+  </script>
+</template>
