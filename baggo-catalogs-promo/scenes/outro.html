@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+
+    #outro-glow { position: absolute; left: -60px; top: 40px; width: 1200px; height: 1200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,240,74,0.55) 0%, rgba(200,240,74,0.18) 40%, rgba(200,240,74,0) 68%); }
+    #outro-tile { position: absolute; left: 360px; top: 310px; width: 360px; height: 360px; border-radius: 82px;
+      overflow: hidden; background: #eeeeee; box-shadow: 0 40px 70px rgba(17,18,20,0.2), 0 8px 20px rgba(17,18,20,0.12); }
+    #outro-tile img { width: 100%; height: 100%; display: block; }
+    #outro-mark { position: absolute; left: 0; right: 0; top: 700px; height: 230px; display: flex; justify-content: center;
+      font-weight: 900; font-size: 196px; line-height: 230px; letter-spacing: -0.045em; }
+    #outro-lane { position: relative; width: 560px; margin-right: -324px; height: 230px; overflow: hidden; color: var(--brand); }
+    #outro-lane span { position: absolute; left: 0; top: 0; }
+    #outro-tagline { top: 960px; font-size: 68px; }
+    #outro-available { position: absolute; left: 0; right: 0; top: 1146px; text-align: center; font-size: 42px; font-weight: 700; }
+    #outro-badge { position: absolute; left: 340px; top: 1238px; width: 400px; height: auto; }
+    #outro-note { position: absolute; left: 0; right: 0; top: 1392px; text-align: center; font-size: 30px; font-weight: 600; color: var(--muted); }
+    #outro-fade { position: absolute; inset: 0; background: var(--ground); opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <div class="world" id="outro-world">
+      <div id="outro-glow"></div>
+      <div id="outro-tile"><img src="assets/branding/app_icon.png" alt="Baggo" /></div>
+      <div id="outro-mark"><span>Bag</span><div id="outro-lane" data-layout-allow-overflow data-layout-allow-overlap><span id="outro-ready">ready</span><span id="outro-set">set</span><span id="outro-go">go</span></div></div>
+      <div class="caption" id="outro-tagline"></div>
+      <div id="outro-available"></div>
+      <img id="outro-badge" src="assets/badges/google-play.png" alt="Get it on Google Play" />
+      <div id="outro-note"></div>
+      <div id="outro-fade"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const L = window.Baggo.LEAD;
+      const D = window.DATA.duration["outro"];
+      window.Baggo.reveal(tl, $("#outro-world"), 540, 490);
+      $("#outro-available").textContent = window.DATA.copy.available;
+      $("#outro-note").textContent = window.DATA.copy.availableNote;
+      tl.fromTo("#outro-tile", { scale: 0.4, rotation: 10 }, { scale: 1, rotation: 0, duration: 0.8, ease: "elastic.out(1, 0.6)" }, 0.1);
+      // The app's own wordmark intro: ready, set, go.
+      const roll = (id, at, leave) => {
+        tl.fromTo(id, { y: 230 }, { y: 0, duration: 0.16, ease: "power3.out", immediateRender: true }, at);
+        if (leave) tl.to(id, { y: -230, duration: 0.14, ease: "power3.in" }, leave);
+      };
+      roll("#outro-ready", 0.3, 0.62);
+      roll("#outro-set", 0.7, 0.98);
+      tl.fromTo("#outro-go", { y: 230 }, { y: 0, duration: 0.45, ease: "back.out(2)", immediateRender: true }, 1.06);
+      window.Baggo.caption(tl, $("#outro-tagline"), "tagline", 1.15);
+      tl.fromTo("#outro-available", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.65);
+      tl.set("#outro-badge", { opacity: 0 }, 0);
+      tl.set("#outro-badge", { opacity: 1 }, 1.8);
+      tl.fromTo("#outro-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.8);
+      tl.to("#outro-fade", { opacity: 1, duration: 0.3, ease: "power1.in" }, D + L - 0.32);
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>

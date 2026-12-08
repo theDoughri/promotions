@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #world-world { background: var(--ground); }
+    .world-title { top: 232px; font-size: 70px; }
+    .chip { position: absolute; z-index: 5; left: 0; right: 0; top: 440px; margin: 0 auto; width: max-content;
+      display: flex; align-items: center; gap: 20px; padding: 12px 38px 12px 18px; border-radius: 999px;
+      background: #fff; box-shadow: 0 18px 40px rgba(17,18,20,0.16); font-size: 46px; font-weight: 900; opacity: 0; }
+    .chip img { width: 96px; height: 96px; }
+  </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
+    <div class="world" id="world-world">
+      <div class="caption world-title" id="world-title-0"></div>
+      <div class="caption world-title" id="world-title-1"></div>
+      <div class="chip" id="world-chip-0"><img alt="" /><span></span></div>
+      <div class="chip" id="world-chip-1"><img alt="" /><span></span></div>
+      <div class="chip" id="world-chip-2"><img alt="" /><span></span></div>
+      <div class="chip" id="world-chip-3"><img alt="" /><span></span></div>
+      <div class="chip" id="world-chip-4"><img alt="" /><span></span></div>
+      <div class="stage">
+        <div class="rig" id="world-rig" style="left:265px;top:590px">
+          <div class="phone" style="--w:520px">
+            <div class="screen">
+              <video id="world-video" class="clip" src="assets/video/world.mp4" data-start="0" data-duration="11.600" data-track-index="1" muted playsinline></video>
+              <div class="touches" id="world-touches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="world-floaters" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const L = window.Baggo.LEAD;
+      const D = window.DATA.duration["world"];
+      const C = window.CATALOGS;
+      window.Baggo.reveal(tl, $("#world-world"), 540, 1100);
+      window.Baggo.float(tl, $("#world-rig"), D + L, 7, -7);
+      window.Baggo.touches(tl, $("#world-touches"), "world", 520, L);
+      const swapCaption = (id, key, at, until) => {
+        window.Baggo.caption(tl, $(id), key, at);
+        if (until) tl.to(id, { opacity: 0, y: -30, duration: 0.16, ease: "power2.in" }, until - 0.16);
+      };
+      const stops = [["moroccan", 1.5, "#f8e3d3"], ["japanese", 4.3, "#f9e4e8"], ["korean", 6.2, "#e2ecf8"], ["khaliji", 8.0, "#f4ead0"], ["asian-groceries", 9.7, "#e2f1d8"]];
+      swapCaption("#world-title-0", "worldAsk", L, L + 4.3);
+      swapCaption("#world-title-1", "worldSay", L + 4.3);
+      stops.forEach(([folder, start, tint], i) => {
+        const from = L + start;
+        const to = i + 1 < stops.length ? L + stops[i + 1][1] : D + L;
+        const chip = $(`#world-chip-${i}`);
+        chip.querySelector("img").src = C[folder].icon;
+        chip.querySelector("span").textContent = C[folder].name;
+        tl.to("#world-world", { backgroundColor: tint, duration: 0.28 }, from - 0.1);
+        tl.fromTo(chip, { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, from);
+        if (i + 1 < stops.length) tl.to(chip, { opacity: 0, y: -50, duration: 0.14, ease: "power2.in" }, to - 0.14);
+        window.Baggo.floaters(tl, $("#world-floaters"), C[folder].art, from + 0.05, to - 0.2);
+        if (i) tl.fromTo("#world-video", { x: 90, opacity: 0.35 }, { x: 0, opacity: 1, duration: 0.24, ease: "power3.out", immediateRender: false }, from);
+      });
+      window.__timelines["world"] = tl;
+    })();
+  </script>
+</template>

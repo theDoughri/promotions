@@ -8,6 +8,9 @@ shared tooling lives in `common/`.
   holds PNGs exported from the real app.
 - `baggo-promo-30s/` — the 30-second vertical promo, with real simulator
   captures. See its `README.md` and `REVIEW.md`.
+- `baggo-catalogs-promo/` — the 56-second vertical film about the catalogs,
+  reusing the 30-second promo's intro, closing and motion pieces. See its
+  `README.md` and `REVIEW.md`.
 - `common/tools/` — browser helpers (CDP over Brave on :9222).
 
 ## The real app as a source of widgets
