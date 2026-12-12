@@ -5,13 +5,24 @@ frames/NN-*.png, in order: the light schemes changing, then the dark. The
 first frame is appended once more so the loop closes on itself. Writes
 renders/hero-timelapse.{mp4,webm} and renders/hero-timelapse-poster.webp.
 """
-import glob, subprocess
+import glob, subprocess, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import device
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parent.parent
-FRAMES = sorted(glob.glob(str(ROOT / "frames" / "*.png")))
+RAW = sorted(glob.glob(str(ROOT / "frames" / "*.png")))
+TMP = ROOT / "renders" / "framed"
+TMP.mkdir(parents=True, exist_ok=True)
+FRAMES = []
+for f in RAW:
+    out_f = TMP / Path(f).name
+    device.frame(Image.open(f)).save(out_f)
+    FRAMES.append(str(out_f))
 HOLD, FADE = 1.2, 0.8        # seconds a scheme stays, seconds it takes to change
-W, H = 700, 1018             # the Duo cover screen, 1398x2034, halved (even sizes)
+W, H = device.size()         # the Duo in its frame, on the site's ground colour
 FPS = 30
 
 inputs = FRAMES + FRAMES[:1]
@@ -19,7 +30,7 @@ clip = HOLD + FADE
 cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
 for f in inputs:
     cmd += ["-loop", "1", "-t", f"{clip}", "-i", f]
-parts = [f"[{i}:v]scale={W}:{H}:flags=lanczos,fps={FPS},format=yuv420p,setsar=1[v{i}]" for i in range(len(inputs))]
+parts = [f"[{i}:v]scale={W}:{H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,fps={FPS},format=yuv420p,setsar=1[v{i}]" for i in range(len(inputs))]
 last = "v0"
 for k in range(1, len(inputs)):
     out = f"x{k}"
@@ -33,9 +44,9 @@ out.mkdir(exist_ok=True)
 LENGTH = (len(inputs) - 1) * HOLD + FADE
 base = cmd + ["-filter_complex", graph, "-map", f"[{last}]", "-an", "-t", f"{LENGTH:.3f}"]
 subprocess.run(base + ["-c:v", "libx264", "-preset", "slow", "-crf", "24", "-movflags", "+faststart",
-                       "-pix_fmt", "yuv420p", str(out / "hero-timelapse.mp4")], check=True)
-subprocess.run(base + ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "36", "-row-mt", "1",
+                       "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                       str(out / "hero-timelapse.mp4")], check=True)
+subprocess.run(base + ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "36", "-row-mt", "1", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                        str(out / "hero-timelapse.webm")], check=True)
-from PIL import Image
-Image.open(FRAMES[0]).convert("RGB").resize((W, H), Image.LANCZOS).save(out / "hero-timelapse-poster.webp", quality=88)
+Image.open(FRAMES[0]).convert("RGB").save(out / "hero-timelapse-poster.webp", quality=90)
 print("done")
