@@ -133,6 +133,13 @@ Future<void> _serve() async {
           if (q['mode'] != null) {
             await theme.setMode(ThemeMode.values.byName(q['mode']!));
           }
+        case '/note':
+          // A user's own note on a product (the Collect take), as the item
+          // screen's note field would save it.
+          final items = ReminderService.navigatorKey.currentContext!.itemRepository;
+          final all = await items.getAllItems();
+          final item = all.firstWhere((i) => i.name == q['item']);
+          await items.updateItem(item.copyWith(note: q['text']));
         case '/signin':
           // Only the Share take is online (run_app_cloud.sh, dev project).
           await AppSupabase.client!.auth.signInWithPassword(
