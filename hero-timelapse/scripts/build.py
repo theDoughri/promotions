@@ -12,16 +12,52 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import device
 from PIL import Image
 
+EDGE = 0.45  # how soft the line between day and night is, as a share of the screen's height
+
+
+def dusk(day, night, t, from_top=True):
+    w, h = day.size
+    mask = Image.new("L", (1, h))
+    for y in range(h):
+        a = (t * (1 + EDGE) - y / h) / EDGE
+        mask.putpixel((0, y if from_top else h - 1 - y), int(255 * max(0.0, min(1.0, a))))
+    return Image.composite(night, day, mask.resize((w, h)))
+
+
 ROOT = Path(__file__).resolve().parent.parent
-RAW = sorted(glob.glob(str(ROOT / "frames" / "*.png")))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import capture_keys  # noqa: E402  (KEYS without running the capture)
+
+ROOT_FRAMES = ROOT / "frames"
 TMP = ROOT / "renders" / "framed"
 TMP.mkdir(parents=True, exist_ok=True)
+for stale in TMP.glob("*.png"):
+    stale.unlink()
 FRAMES = []
-for f in RAW:
-    out_f = TMP / Path(f).name
-    device.frame(Image.open(f)).save(out_f)
+for i, (scheme, clock, dark) in enumerate(capture_keys.KEYS):
+    light = ROOT_FRAMES / f"{i:02d}-{scheme}-light.png"
+    night = ROOT_FRAMES / f"{i:02d}-{scheme}-dark.png"
+    if dark <= 0:
+        raw = Image.open(light).convert("RGB")
+    elif dark >= 1:
+        raw = Image.open(night).convert("RGB")
+    else:
+        # The same screen in both themes, the evening coming on from the top of
+        # the screen down like dusk across a sky. (A plain mix of the two would
+        # meet in the middle as grey on grey: dark text on a dark page.)
+        raw = dusk(Image.open(light).convert("RGB"), Image.open(night).convert("RGB"), dark)
+    out_f = TMP / f"{i:02d}-{scheme}.png"
+    device.frame(raw).save(out_f)
     FRAMES.append(str(out_f))
-HOLD, FADE = 1.2, 0.8        # seconds a scheme stays, seconds it takes to change
+# Back round to morning: the dark gives way from the top, the day rising behind
+# it, through two frames between the last night and the first morning.
+last_night = Image.open(ROOT_FRAMES / f"{len(capture_keys.KEYS) - 1:02d}-{capture_keys.KEYS[-1][0]}-dark.png").convert("RGB")
+first_day = Image.open(ROOT_FRAMES / f"00-{capture_keys.KEYS[0][0]}-light.png").convert("RGB")
+for n, share in enumerate((0.7, 0.35), start=len(FRAMES)):
+    out_f = TMP / f"{n:02d}-dawn.png"
+    device.frame(dusk(first_day, last_night, share, from_top=False)).save(out_f)
+    FRAMES.append(str(out_f))
+HOLD, FADE = 0.9, 1.1        # a fade longer than the hold: the change never stops, it drifts
 W, H = device.size()         # the Duo in its frame, on the site's ground colour
 FPS = 30
 
