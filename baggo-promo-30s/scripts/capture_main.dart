@@ -16,13 +16,15 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shopping_list/app/app_dependencies.dart';
 import 'package:shopping_list/core/theme/theme_provider.dart';
+import 'package:shopping_list/data/services/app_supabase.dart';
 import 'package:shopping_list/data/services/reminder_service.dart';
 import 'package:shopping_list/domain/models/custom_collection.dart';
 import 'package:shopping_list/domain/models/shopping_list.dart';
 import 'package:shopping_list/domain/models/shopping_list_item.dart';
 import 'package:shopping_list/main.dart' as app;
 
-const _port = 8765;
+/// Two capture apps can run side by side (the Share take): each its own port.
+const _port = int.fromEnvironment('BRIDGE_PORT', defaultValue: 8765);
 
 /// Full-screen flash used to line the app's clock up with the screen recording.
 final _marker = ValueNotifier<bool>(false);
@@ -37,7 +39,10 @@ final _clock = Stopwatch()..start();
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
-  await prefs.setBool('baggo.auth.offline_mode', true);
+  // Local-only takes run in "offline mode"; the Share take is a real signed-in
+  // account, and offline mode would hide its session from sync.
+  const online = bool.fromEnvironment('CAPTURE_ONLINE');
+  await prefs.setBool('baggo.auth.offline_mode', !online);
   await prefs.setBool('baggo.tutorial.offerAccepted', false);
   if (prefs.getInt('theme_mode') == null) {
     await prefs.setInt('theme_mode', ThemeMode.light.index);
@@ -127,6 +132,25 @@ Future<void> _serve() async {
           }
           if (q['mode'] != null) {
             await theme.setMode(ThemeMode.values.byName(q['mode']!));
+          }
+        case '/signin':
+          // Only the Share take is online (run_app_cloud.sh, dev project).
+          await AppSupabase.client!.auth.signInWithPassword(
+            email: q['email']!,
+            password: q['password']!,
+          );
+        case '/sync':
+          // One round now, instead of waiting for the app's own schedule.
+          await ReminderService.navigatorKey.currentContext!.syncService!.sync();
+        case '/syncstatus':
+          final sync = ReminderService.navigatorKey.currentContext!.syncService!;
+          result = '${sync.status.value.name} ${sync.lastError}';
+        case '/whoami':
+          result = AppSupabase.client?.auth.currentUser?.email ?? 'signed out';
+        case '/clearrecent':
+          final items = ReminderService.navigatorKey.currentContext!.itemRepository;
+          for (final item in await items.getRecentItems()) {
+            await items.removeRecentItem(item.id!);
           }
         case '/home':
           ReminderService.navigatorKey.currentState!.popUntil(
@@ -307,6 +331,13 @@ Future<String> _seed(Map<String, dynamic> data) async {
     }
     for (final collection in await collections.getCollections()) {
       await collections.deleteCollection(collection.id!);
+    }
+    // Favorites and Missing are flags on the items themselves: clear them too,
+    // so a take starts from the same shelves whatever the last one did.
+    for (final item in all.values) {
+      if (item.pinned || item.missing) {
+        await items.updateItem(item.copyWith(pinned: false, missing: false));
+      }
     }
   }
   for (final name in (data['favorites'] as List? ?? [])) {
