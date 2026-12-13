@@ -82,7 +82,7 @@ base = cmd + ["-filter_complex", graph, "-map", f"[{last}]", "-an", "-t", f"{LEN
 subprocess.run(base + ["-c:v", "libx264", "-preset", "slow", "-crf", "24", "-movflags", "+faststart",
                        "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                        str(out / "hero-timelapse.mp4")], check=True)
-subprocess.run(base + ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "36", "-row-mt", "1", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+subprocess.run(base + ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "36", "-row-mt", "1", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                        str(out / "hero-timelapse.webm")], check=True)
 Image.open(FRAMES[0]).convert("RGB").save(out / "hero-timelapse-poster.webp", quality=90)
 print("done")
