@@ -45,6 +45,10 @@
         tl.fromTo(id, { y: 230 }, { y: 0, duration: 0.16, ease: "power3.out", immediateRender: true }, at);
         if (leave) tl.to(id, { y: -230, duration: 0.14, ease: "power3.in" }, leave);
       };
+      // The layout centres "Baggo". While the words roll, hold the mark where the
+      // longest one, "Bagready" (877px at 196px Inter Black), is centred, then
+      // bring it back as "go" lands.
+      tl.fromTo("#outro-mark", { x: -146 }, { x: 0, duration: 0.45, ease: "power3.inOut", immediateRender: true }, 1.06);
       roll("#outro-ready", 0.3, 0.62);
       roll("#outro-set", 0.7, 0.98);
       tl.fromTo("#outro-go", { y: 230 }, { y: 0, duration: 0.45, ease: "back.out(2)", immediateRender: true }, 1.06);

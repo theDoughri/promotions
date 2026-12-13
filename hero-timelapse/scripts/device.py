@@ -1,7 +1,7 @@
 """The iPhone Duo around a captured frame, so the film reads as shot on the
 device: the cover screen with its big right-hand corners and its camera disc,
-the black bezel, the metal edge, the power button and the other half of the
-fold peeking out on the left. Drawn here (the simulator does not capture its
+the black bezel, the metal edge and the power button (the other half of the
+fold is left out). Drawn here (the simulator does not capture its
 own chrome), measured off Apple's simulator window.
 
 Everything is drawn 2x and scaled down for clean edges, on the website's own
@@ -9,11 +9,11 @@ ground colour so the film needs no frame of its own on the page.
 """
 import math
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 GROUND = (243, 243, 241)          # --bg in baggo_web/src/styles/global.css
 SCREEN = (700, 1018)              # the cover screen, the capture halved
-BEZEL, METAL, MARGIN, PEEK, BUTTON = 12, 6, 30, 26, 5
+BEZEL, METAL, MARGIN, PEEK, BUTTON = 12, 6, 0, 0, 0   # BUTTON 0: no power button either, so the page's CSS radii match the body exactly; PEEK: the other half of the fold, left out; MARGIN 0: cropped to the device, no ground or shadow around it
 R_LEFT, R_RIGHT = 26, 112         # the screen's small and large corner radii
 CAMERA = (0.880, 0.072, 0.039)    # centre x, centre y, radius, as shares of the screen's width/height/width
 
@@ -53,21 +53,11 @@ def frame(screen: Image.Image) -> Image.Image:
     sx = MARGIN + PEEK + edge
     sy = MARGIN + edge
 
-    # The drop shadow, on the ground.
     canvas = Image.new("RGB", (W * s, H * s), GROUND)
-    shadow = Image.new("L", (W * s, H * s), 0)
-    d = ImageDraw.Draw(shadow)
-    _rr(d, ((sx - edge + 6) * s, (sy - edge + 22) * s, (sx + sw + edge - 6) * s, (sy + sh + edge + 18) * s),
-        [(R_LEFT + edge) * s] * 1 + [(R_RIGHT + edge) * s] * 2 + [(R_LEFT + edge) * s], 70)
-    shadow = shadow.filter(ImageFilter.GaussianBlur(26 * s))
-    canvas.paste((17, 18, 20), (0, 0), shadow)
 
     d = ImageDraw.Draw(canvas)
     body = ((sx - edge) * s, (sy - edge) * s, (sx + sw + edge) * s, (sy + sh + edge) * s)
     radii = [(R_LEFT + edge) * s, (R_RIGHT + edge) * s, (R_RIGHT + edge) * s, (R_LEFT + edge) * s]
-    # The other half of the fold, behind and a little lower, on the left.
-    _rr(d, (body[0] - PEEK * s, body[1] + 22 * s, body[0] + 90 * s, body[3] - 10 * s),
-        [26 * s, 6 * s, 6 * s, 26 * s], (86, 86, 90))
     # Power button on the right edge.
     by0, by1 = sy + int(sh * 0.29), sy + int(sh * 0.44)
     _rr(d, (body[2] - 2 * s, by0 * s, body[2] + BUTTON * s, by1 * s), [2 * s] * 4, (74, 74, 78))

@@ -18,8 +18,9 @@
 - The filter's counts differ from a catalog's own item count (Japanese 61 of
   142, Chinese 15 of 94 in the footage): names already held from another
   catalog are not added twice.
-- The intro and closing keep the first promo's animation. Its "ready" frame
-  runs past the right edge for about 0.3 s, as it did there.
+- The closing keeps the first promo's animation, with one fix: the wordmark is
+  centred on "Bagready" while the words roll (it used to run off the right
+  edge), then slides to centre "Baggo".
 - The footage has jump cuts, never speed-ups. Install progress is cut short.
 - `hyperframes check` warns that some words reach past the strictest
   TikTok / Reels / Shorts safe boxes, and the phones run below them.

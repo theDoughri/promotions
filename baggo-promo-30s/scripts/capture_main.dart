@@ -136,7 +136,8 @@ Future<void> _serve() async {
         case '/note':
           // A user's own note on a product (the Collect take), as the item
           // screen's note field would save it.
-          final items = ReminderService.navigatorKey.currentContext!.itemRepository;
+          final items =
+              ReminderService.navigatorKey.currentContext!.itemRepository;
           final all = await items.getAllItems();
           final item = all.firstWhere((i) => i.name == q['item']);
           await items.updateItem(item.copyWith(note: q['text']));
@@ -148,14 +149,17 @@ Future<void> _serve() async {
           );
         case '/sync':
           // One round now, instead of waiting for the app's own schedule.
-          await ReminderService.navigatorKey.currentContext!.syncService!.sync();
+          await ReminderService.navigatorKey.currentContext!.syncService!
+              .sync();
         case '/syncstatus':
-          final sync = ReminderService.navigatorKey.currentContext!.syncService!;
+          final sync =
+              ReminderService.navigatorKey.currentContext!.syncService!;
           result = '${sync.status.value.name} ${sync.lastError}';
         case '/whoami':
           result = AppSupabase.client?.auth.currentUser?.email ?? 'signed out';
         case '/clearrecent':
-          final items = ReminderService.navigatorKey.currentContext!.itemRepository;
+          final items =
+              ReminderService.navigatorKey.currentContext!.itemRepository;
           for (final item in await items.getRecentItems()) {
             await items.removeRecentItem(item.id!);
           }
