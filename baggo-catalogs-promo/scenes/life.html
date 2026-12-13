@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #life-world { background: #e6efff; }
+    .life-title { top: 290px; font-size: 90px; }
+  </style>
+  <div id="root" data-composition-id="life" data-width="1080" data-height="1920">
+    <div class="world" id="life-world">
+      <div class="caption life-title" id="life-title-0"></div>
+      <div class="caption life-title" id="life-title-1"></div>
+      <div class="caption life-title" id="life-title-2"></div>
+      <div class="stage">
+        <div class="rig" id="life-rig" style="left:255px;top:560px">
+          <div class="phone" style="--w:540px">
+            <div class="screen">
+              <video id="life-video" class="clip" src="assets/video/life.mp4" data-start="0" data-duration="7.850" data-track-index="1" muted playsinline></video>
+              <div class="touches" id="life-touches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="life-floaters" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const L = window.Baggo.LEAD;
+      const D = window.DATA.duration["life"];
+      const C = window.CATALOGS;
+      window.Baggo.reveal(tl, $("#life-world"), 925, 1500);
+      window.Baggo.float(tl, $("#life-rig"), D + L, -8, 7);
+      window.Baggo.touches(tl, $("#life-touches"), "life", 540, L);
+      const swapCaption = (id, key, at, until) => {
+        window.Baggo.caption(tl, $(id), key, at);
+        if (until) tl.to(id, { opacity: 0, y: -30, duration: 0.16, ease: "power2.in" }, until - 0.16);
+      };
+      const beats = [["lifeBaby", "baby-kids", "#e6efff"], ["lifePet", "pet-care", "#ffeeda"], ["lifeHome", "household", "#ddf3ee"]];
+      beats.forEach(([key, folder, tint], i) => {
+        const from = i ? L + i * 2.5 : L;
+        const to = i < 2 ? L + (i + 1) * 2.5 : 0;
+        swapCaption(`#life-title-${i}`, key, from, to);
+        if (i) tl.to("#life-world", { backgroundColor: tint, duration: 0.3 }, from - 0.15);
+        // The pictures arrive once the catalog is on the phone.
+        window.Baggo.floaters(tl, $("#life-floaters"), C[folder].art, from + 0.85, L + (i + 1) * 2.5 - 0.25,
+          [[26, 700, 210, -10], [848, 860, 210, 9], [30, 1320, 200, 8], [850, 1450, 205, -8]]);
+        // A small turn of the phone marks each new catalog.
+        if (i) tl.fromTo("#life-video", { scale: 1.04 }, { scale: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, from);
+      });
+      window.__timelines["life"] = tl;
+    })();
+  </script>
+</template>

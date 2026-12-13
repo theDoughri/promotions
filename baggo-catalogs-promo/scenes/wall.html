@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #wall-world { background: #101204; color: #fff; --em: var(--lime); }
+    #wall-glow { position: absolute; left: -360px; top: 200px; width: 1800px; height: 1800px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,240,74,0.34) 0%, rgba(94,138,0,0.2) 38%, rgba(16,18,4,0) 68%); }
+    #wall-world .stage { z-index: 1; }
+    #wall-scrim { position: absolute; left: 0; right: 0; top: 0; height: 500px; z-index: 4;
+      background: linear-gradient(#101204 0%, #101204 80%, rgba(16,18,4,0) 100%); }
+    #wall-title { top: 224px; font-size: 80px; z-index: 6; }
+    #wall-camera { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .tile { position: absolute; width: 128px; height: 128px; border-radius: 30px; background: rgba(255,255,255,0.94);
+      display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .tile img { width: 100px; height: 100px; object-fit: contain; }
+    .card { position: absolute; z-index: 3; width: 290px; height: 226px; border-radius: 40px; background: #fdfdfb;
+      color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 24px 44px rgba(0,0,0,0.42); opacity: 0; }
+    .card img { width: 122px; height: 122px; }
+    .card span { display: block; width: 262px; height: 66px; text-align: center; font-weight: 700; font-size: 27px; line-height: 33px; }
+    #wall-flash { position: absolute; inset: 0; z-index: 5; background: var(--lime); opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="wall" data-width="1080" data-height="1920">
+    <div class="world" id="wall-world">
+      <div id="wall-glow" data-layout-allow-overflow data-layout-ignore></div>
+      <div class="stage">
+        <div id="wall-camera" data-layout-allow-overflow>
+          <div id="wall-tiles" data-layout-ignore></div>
+          <div class="rig" id="wall-rig" style="left:255px;top:540px;z-index:2">
+            <div class="phone" style="--w:540px"><div class="screen"><img src="captures/screenshots/catalogs-top.png" alt="" /><div class="island"></div></div></div>
+          </div>
+          <div id="wall-cards"></div>
+        </div>
+      </div>
+      <div id="wall-scrim" data-layout-ignore></div>
+      <div class="caption" id="wall-title"></div>
+      <div id="wall-flash" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const L = window.Baggo.LEAD;
+      const D = window.DATA.duration["wall"];
+      const C = window.CATALOGS;
+      const BEAT = 60 / 128;
+      // The app's own order. Every catalog in the repository, once each.
+      const order = ["grocery", "baby-kids", "personal-care", "household", "pet-care", "school-office",
+        "outdoor-essentials", "dietary-essentials", "seasonal-finds", "asian-groceries", "moroccan",
+        "khaliji", "japanese", "chinese", "korean"];
+      window.Baggo.reveal(tl, $("#wall-world"), 540, 1100);
+      tl.fromTo("#wall-glow", { scale: 0.55, opacity: 0.2 }, { scale: 1.1, opacity: 1, duration: 2.5, ease: "power2.out" }, L);
+      // The drop: the camera pulls back from the phone.
+      tl.fromTo("#wall-rig", { scale: 1.22, y: 60 }, { scale: 1.12, y: 30, duration: L, ease: "none" }, 0);
+      tl.to("#wall-rig", { scale: 0.5, y: 0, duration: 1.4, ease: "expo.out" }, L);
+      tl.to("#wall-rig", { opacity: 0, scale: 0.34, duration: 0.7, ease: "power2.in" }, L + 2.4);
+      tl.fromTo("#wall-flash", { opacity: 0.55 }, { opacity: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, L);
+
+      order.forEach((folder, i) => {
+        const card = $("#wall-cards").appendChild(document.createElement("div"));
+        card.className = "card";
+        const x = 85 + (i % 3) * 310, y = 486 + Math.floor(i / 3) * 246;
+        card.style.left = `${x}px`;
+        card.style.top = `${y}px`;
+        const img = card.appendChild(document.createElement("img"));
+        img.src = C[folder].icon;
+        img.alt = "";
+        card.appendChild(document.createElement("span")).textContent = C[folder].name;
+        const at = L + (i * BEAT) / 2;
+        tl.fromTo(card, { opacity: 0, x: 540 - (x + 145), y: 1120 - (y + 113), z: -500, scale: 0.2, rotationY: (i % 3 - 1) * -70 },
+          { opacity: 1, x: 0, y: 0, z: 0, scale: 1, rotationY: 0, duration: 0.62, ease: "back.out(1.35)", immediateRender: true }, at);
+        // Once all are up, a wave runs down the wall on the beat.
+        for (const wave of [L + 8 * BEAT, L + 14 * BEAT]) {
+          tl.to(card, { scale: 1.07, duration: 0.14, ease: "power2.out" }, wave + (i % 3 + Math.floor(i / 3)) * 0.07);
+          tl.to(card, { scale: 1, duration: 0.22, ease: "power2.inOut" }, wave + (i % 3 + Math.floor(i / 3)) * 0.07 + 0.14);
+        }
+      });
+
+      // The wall grows past the cards: the catalogs' own pictures, none twice.
+      const art = order.flatMap((folder) => C[folder].more.map((src) => src));
+      const spots = [];
+      for (let row = -3; row < 13; row++) {
+        for (let col = -3; col < 10; col++) {
+          const x = 4 + col * 154, y = 480 + row * 154;
+          if (x > -90 && x < 1040 && y + 128 > 470 && y < 1725) continue; // the cards' own ground
+          if (x < -380 || x > 1340 || y < 20 || y > 2300) continue;
+          spots.push([x, y, Math.hypot(x - 475, y - 1050)]);
+        }
+      }
+      spots.sort((a, b) => a[2] - b[2]);
+      spots.slice(0, art.length).forEach(([x, y], i) => {
+        const tile = $("#wall-tiles").appendChild(document.createElement("div"));
+        tile.className = "tile";
+        tile.setAttribute("data-layout-allow-overflow", "");
+        tile.style.left = `${x}px`;
+        tile.style.top = `${y}px`;
+        const img = tile.appendChild(document.createElement("img"));
+        img.src = art[i];
+        img.alt = "";
+        tl.fromTo(tile, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)", immediateRender: true },
+          L + 9 * BEAT + i * 0.022);
+      });
+      // Pull further back and tilt: one big wall.
+      tl.to("#wall-camera", { scale: 0.8, rotationX: 11, rotationZ: -3.5, y: 60, duration: 2.6, ease: "power3.inOut" }, L + 9 * BEAT);
+      tl.to("#wall-camera", { scale: 0.84, rotationZ: -2, y: 40, duration: D + L - (L + 9 * BEAT + 2.6), ease: "sine.out" }, L + 9 * BEAT + 2.6);
+      window.Baggo.caption(tl, $("#wall-title"), "wall", L + 4 * BEAT);
+      window.__timelines["wall"] = tl;
+    })();
+  </script>
+</template>

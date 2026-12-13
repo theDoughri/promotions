@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grocery-world { background: var(--lime); }
+    #grocery-title { top: 226px; font-size: 76px; }
+  </style>
+  <div id="root" data-composition-id="grocery" data-width="1080" data-height="1920">
+    <div class="world" id="grocery-world">
+      <div class="caption" id="grocery-title"></div>
+      <div class="stage">
+        <div class="rig" id="grocery-rig" style="left:255px;top:560px">
+          <div class="phone" style="--w:540px">
+            <div class="screen">
+              <video id="grocery-video" class="clip" src="assets/video/grocery.mp4" data-start="0" data-duration="7.850" data-track-index="1" muted playsinline></video>
+              <div class="touches" id="grocery-touches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="grocery-floaters" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const L = window.Baggo.LEAD;
+      const D = window.DATA.duration["grocery"];
+      const C = window.CATALOGS;
+      window.Baggo.reveal(tl, $("#grocery-world"), 540, 1100);
+      window.Baggo.float(tl, $("#grocery-rig"), D + L, -8, 7);
+      window.Baggo.touches(tl, $("#grocery-touches"), "grocery", 540, L);
+      const swapCaption = (id, key, at, until) => {
+        window.Baggo.caption(tl, $(id), key, at);
+        if (until) tl.to(id, { opacity: 0, y: -30, duration: 0.16, ease: "power2.in" }, until - 0.16);
+      };
+      swapCaption("#grocery-title", "grocery", L);
+      window.Baggo.floaters(tl, $("#grocery-floaters"), C.grocery.art, 0.7, D + L - 0.25);
+      window.__timelines["grocery"] = tl;
+    })();
+  </script>
+</template>

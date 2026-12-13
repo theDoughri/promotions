@@ -1,0 +1,13 @@
+{
+  "fps": 30,
+  "scene": 5.0,
+  "overlap": 0.5,
+  "scenes": [
+    {"id": "plan",    "take": "plan",    "segments": [[5.1, 9.0]]},
+    {"id": "explore", "take": "explore", "segments": [[4.7, 5.7], [8.3, 9.3], [10.2, 10.7], [15.3, 16.0], [17.0, 19.0]]},
+    {"id": "collect", "take": "collect", "segments": [[3.1, 5.6], [7.1, 10.1]]},
+    {"id": "shop",    "take": "shop",    "segments": [[5.6, 7.2], [8.8, 12.6]]},
+    {"id": "share",   "take": "share-a", "second": "share-b", "segments": [[6.8, 12.3]]},
+    {"id": "restock", "take": "restock", "segments": [[4.0, 7.0], [8.0, 9.7]]}
+  ]
+}

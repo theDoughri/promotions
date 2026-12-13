@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #report-world { background: #eaeede; }
+    .report-title { top: 292px; font-size: 76px; }
+    #report-glow { position: absolute; left: -60px; top: 500px; width: 1200px; height: 1200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,240,74,0.5) 0%, rgba(200,240,74,0.16) 42%, rgba(200,240,74,0) 68%); }
+  </style>
+  <div id="root" data-composition-id="report" data-width="1080" data-height="1920">
+    <div class="world" id="report-world">
+      <div id="report-glow" data-layout-allow-overflow data-layout-ignore></div>
+      <div class="caption report-title" id="report-title-0"></div>
+      <div class="caption report-title" id="report-title-1"></div>
+      <div class="stage">
+        <div class="rig" id="report-rig" style="left:255px;top:560px">
+          <div class="phone" style="--w:540px">
+            <div class="screen">
+              <video id="report-video" class="clip" src="assets/video/report.mp4" data-start="0" data-duration="11.600" data-track-index="1" muted playsinline></video>
+              <div class="touches" id="report-touches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="report-floaters" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const L = window.Baggo.LEAD;
+      const D = window.DATA.duration["report"];
+      const C = window.CATALOGS;
+      window.Baggo.reveal(tl, $("#report-world"), 540, 1100);
+      window.Baggo.float(tl, $("#report-rig"), D + L, -5, 5);
+      window.Baggo.touches(tl, $("#report-touches"), "report", 540, L);
+      const swapCaption = (id, key, at, until) => {
+        window.Baggo.caption(tl, $(id), key, at);
+        if (until) tl.to(id, { opacity: 0, y: -30, duration: 0.16, ease: "power2.in" }, until - 0.16);
+      };
+      swapCaption("#report-title-0", "reportAsk", L, L + 5.2);
+      swapCaption("#report-title-1", "reportSay", L + 5.2);
+      tl.fromTo("#report-glow", { scale: 0.75, opacity: 0.5 }, { scale: 1.08, opacity: 1, duration: D + L, ease: "sine.inOut" }, 0);
+      window.__timelines["report"] = tl;
+    })();
+  </script>
+</template>

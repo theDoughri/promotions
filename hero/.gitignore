@@ -1,0 +1,13 @@
+renders/
+.hyperframes/
+snapshots/
+assets/video/
+captures/iphone/*.mov
+captures/iphone/*.master.mp4
+__pycache__/
+.thumbnails/
+.transcode-cache/
+desktop/assets/
+desktop/components/
+mobile/assets/
+mobile/components/

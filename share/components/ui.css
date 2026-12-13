@@ -1,0 +1,9 @@
+/* The screen alone: the website lays the phone's frame over it. */
+html, body { margin: 0; background: #f3f3f1; }
+#root { position: relative; overflow: hidden; background: #f3f3f1; }
+#root > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.touches { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.finger, .ripple { position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; }
+.finger { background: rgba(17, 18, 20, 0.2); border: 3px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 2px rgba(94, 138, 0, 0.55), 0 0 22px 8px rgba(200, 240, 74, 0.65); }
+.ripple { border: 4px solid rgba(94, 138, 0, 0.8); }

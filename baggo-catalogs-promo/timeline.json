@@ -1,0 +1,49 @@
+{
+  "fps": 60,
+  "duration": 56.25,
+  "bpm": 128,
+  "music": {"file": "assets/audio/music.mp3", "volume": 0.6, "fadeOut": 1.2,
+            "source": "assets/audio/theroom.mp3", "head": [0, 39.375], "tail": 60.035},
+  "scenes": [
+    {"id": "intro", "start": 0, "duration": 3.75},
+    {"id": "grocery", "start": 3.75, "duration": 7.5},
+    {"id": "life", "start": 11.25, "duration": 7.5},
+    {"id": "world", "start": 18.75, "duration": 11.25},
+    {"id": "wall", "start": 30, "duration": 9.375},
+    {"id": "report", "start": 39.375, "duration": 11.25},
+    {"id": "outro", "start": 50.625, "duration": 5.625}
+  ],
+  "copy": {
+    "intro": "Baggo starts with|*the essentials.*",
+    "grocery": "Your everyday|groceries.|*Ready from day one.*",
+    "lifeBaby": "Have a|*little one?*",
+    "lifePet": "A furry|*friend?*",
+    "lifeHome": "Everything else?|*Covered.*",
+    "worldAsk": "But groceries aren't|*the same everywhere…*",
+    "worldSay": "Discover groceries|*from around the world.*",
+    "wall": "One app.|*A world of groceries.*",
+    "reportAsk": "Something missing?|*Help us improve.*",
+    "reportSay": "Your feedback makes|*every catalog better.*",
+    "tagline": "Your groceries.|*Your world.*",
+    "available": "Discover more at baggo.dev",
+    "availableNote": "iPhone version in beta on TestFlight"
+  },
+  "clips": {
+    "grocery": {"segments": [
+      ["grocery", 2.55, 3.3], ["grocery", 3.9, 4.3], ["grocery", 4.7, 6.2], ["grocery", 7.35, 7.9],
+      ["grocery", 8.6, 9.7], ["grocery", 9.95, 10.55], ["grocery", 12.1, 12.8], ["grocery", 13.85, 14.4],
+      ["grocery", 15.5, 16.85]]},
+    "life": {"segments": [
+      ["install", 2.9, 3.2], ["install", 4.25, 4.7], ["install", 6.0, 6.35], ["life", 5.3, 6.7],
+      ["install", 7.55, 7.85], ["install", 8.9, 9.35], ["install", 10.7, 11.05], ["life", 11.5, 12.9],
+      ["install", 12.25, 12.55], ["install", 13.4, 13.85], ["install", 15.2, 15.55], ["life", 17.7, 19.1]]},
+    "world": {"segments": [
+      ["browser", 2.4, 3.9], ["world", 3.4, 4.2], ["world", 5.4, 7.4], ["world", 11.6, 13.5],
+      ["world", 17.8, 19.6], ["world", 24.0, 25.7], ["world", 30.25, 31.8]]},
+    "report": {"segments": [
+      ["report", 2.5, 3.3], ["report", 3.9, 4.7], ["report", 5.35, 5.95], ["report", 6.8, 7.45],
+      ["report", 7.9, 8.4], ["report", 9.0, 10.5], ["report", 10.6, 11.0], ["report", 11.8, 12.5],
+      ["report", 13.5, 14.2], ["report", 14.9, 15.9], ["report", 16.4, 16.9], ["report", 17.3, 17.8],
+      ["report", 18.2, 20.8]]}
+  }
+}
