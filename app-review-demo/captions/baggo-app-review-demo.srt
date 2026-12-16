@@ -1,0 +1,40 @@
+1
+00:00:00,900 --> 00:00:06,600
+Baggo is a grocery list app. This video walks through everything App Review needs to check.
+
+2
+00:00:07,600 --> 00:00:12,600
+Start using Baggo immediately. No account required.
+
+3
+00:00:13,600 --> 00:00:50,200
+Create personalized shopping lists for everyday needs and special occasions.
+
+4
+00:00:51,200 --> 00:01:23,400
+Discover and install the catalogs that fit your lifestyle. Downloading a catalog needs an internet connection.
+
+5
+00:01:24,400 --> 00:02:04,500
+Build your personal product library with collections and notes.
+
+6
+00:02:05,500 --> 00:02:24,300
+Follow your store's layout and check off products as you shop.
+
+7
+00:02:25,300 --> 00:02:46,300
+Bring back missing, favorite and recently purchased products.
+
+8
+00:02:47,300 --> 00:02:50,100
+All Baggo features are free at launch. No purchase required.
+
+9
+00:02:51,100 --> 00:03:12,900
+Five color schemes, light and dark appearance.
+
+10
+00:03:13,900 --> 00:03:59,500
+Choose the colors, appearance, language and text size that suit you.
+

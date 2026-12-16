@@ -1,0 +1,6 @@
+recordings/*.mov
+recordings/*.master.mp4
+assets/video/
+renders/
+.hyperframes/
+__pycache__/

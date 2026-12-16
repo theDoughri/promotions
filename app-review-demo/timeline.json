@@ -1,0 +1,31 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "fade": 0.45,
+  "slogan": "Quicker than a pen and paper.",
+  "pillars": ["Plan", "Explore", "Collect", "Shop", "Share", "Restock"],
+  "scenes": [
+    {"id": "intro", "kind": "intro", "duration": 7,
+     "caption": "Baggo is a grocery list app. This video walks through everything App Review needs to check."},
+    {"id": "offline", "chapter": "Start", "title": "Start offline", "desc": "No account needed.", "take": "s01_intro", "from": 0.4, "to": 6.4,
+     "caption": "Start using Baggo immediately. No account required."},
+    {"id": "plan", "chapter": "Plan", "pillar": true, "title": "Plan", "desc": "Every occasion starts with a plan.", "take": "s02_plan", "from": 0.4, "to": 38,
+     "caption": "Create personalized shopping lists for everyday needs and special occasions."},
+    {"id": "explore", "chapter": "Explore", "pillar": true, "title": "Explore", "desc": "A world of products at your fingertips.", "take": "s03_explore", "from": 0.4, "to": 33.6,
+     "caption": "Discover and install the catalogs that fit your lifestyle. Downloading a catalog needs an internet connection."},
+    {"id": "collect", "chapter": "Collect", "pillar": true, "title": "Collect", "desc": "Your products. Your way.", "take": "s04_collect", "from": 0.4, "to": 41.5,
+     "caption": "Build your personal product library with collections and notes."},
+    {"id": "shop", "chapter": "Shop", "pillar": true, "title": "Shop", "desc": "Less time shopping. More time living.", "take": "s05_shop", "from": 0.4, "to": 20.2,
+     "caption": "Follow your store's layout and check off products as you shop."},
+    {"id": "restock", "chapter": "Restock", "pillar": true, "title": "Restock", "desc": "Never forget what matters.", "take": "s06_restock", "from": 0.4, "to": 22.4,
+     "caption": "Bring back missing, favorite and recently purchased products."},
+    {"id": "pro", "chapter": "Baggo Pro", "title": "Baggo Pro", "desc": "Free at launch.", "take": "s09_pro", "from": 0.4, "to": 4.2,
+     "caption": "All Baggo features are free at launch. No purchase required."},
+    {"id": "personalize", "chapter": "Personalize", "title": "Personalize", "desc": "Make it yours.", "take": "s10b_schemes", "from": 0.4, "to": 23.2,
+     "caption": "Five color schemes, light and dark appearance."},
+    {"id": "personalize2", "chapter": "Personalize", "title": "Personalize", "desc": "Make it yours.", "take": "s10_personalize", "from": 0.4, "to": 47,
+     "caption": "Choose the colors, appearance, language and text size that suit you."},
+    {"id": "outro", "kind": "outro", "duration": 10}
+  ]
+}
